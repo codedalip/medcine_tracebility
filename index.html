@@ -1,439 +1,180 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<title>Blockchain Medicine Authenticity System</title>
-<script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Arimo:ital,wght@0,400..700;1,400..700&family=Cabin:ital,wght@0,400..700;1,400..700&family=Poetsen+One&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <title>MedChain</title>
 
-<style>
-body{
-  font-family: Arial, sans-serif;
-  background:#f4f6fb;
-  margin:0;
-}
-header{
-  background:#1e3a8a;
-  color:white;
-  padding:8px;
-  margin: 10px;
-  width: 80%;
-  margin-inline: auto;
-  text-align:center;
-  border-radius: 99px;
-  display: flex;
-}
-.heading{
-  font-family: "Cabin", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 500;
-  font-style: normal;
-  font-size: large;
-}
-
-nav{
-  display:flex;
-  justify-content:center;
-  gap:10px;
-  background:#e0e7ff;
-  padding:10px;
-}
-nav button{
-  padding:10px 16px;
-  border:none;
-  border-radius:8px;
-  cursor:pointer;
-  font-weight:bold;
-}
-section{
-  display:none;
-  padding:30px;
-}
-.active{
-  display:block;
-}
-.card{
-  background:white;
-  padding:20px;
-  max-width:500px;
-  margin:auto;
-  border-radius:12px;
-  box-shadow:0 10px 25px rgba(0,0,0,.1);
-}
-input,button{
-  width:100%;
-  padding:10px;
-  margin-top:10px;
-}
-button.action{
-  background:#2563eb;
-  color:white;
-  border:none;
-  border-radius:8px;
-}
-button.action:hover{background:#1e40af}
-pre{
-  background:#f1f5f9;
-  padding:10px;
-  border-radius:8px;
-}
-.badge-good{color:green;font-weight:bold}
-.badge-bad{color:red;font-weight:bold}
-</style>
+  <script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script>
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<header>
-<p class="heading">Blockchain-Based Medicine Authenticity System</p>
-<p id="wallet">Wallet: Not Connected</p>
+  <div id="main-container">
 
-<nav>
-  <button onclick="show('admin')">Admin</button>
-  <button onclick="show('manufacturer')">Manufacturer</button>
-  <button onclick="show('distributor')">Distributor</button>
-  <button onclick="show('retailer')">Retailer</button>
-  <button onclick="show('consumer')">Consumer</button>
-</nav>
-<!-- <label for="user">Choose a Car:</label>
-<select name="" id="user">
-  <option onclick="show('admin')">dmin</option>
-  <option onclick="show('manufacturer')">Manufacturer</option>
-  <option onclick="show('distributor')">Distributor</option>
-  <option onclick="show('retailer')">Retailer</option>
-  <option onclick="show('consumer')">Consumer</option>
-</select> -->
-</header>
+    <!-- LEFT IMAGE -->
+    <div id="left-side">
+      <img src="template.jpeg" alt="image">
+    </div>
 
-<!-- ADMIN -->
-<section id="admin" class="active">
-<div class="card">
-<h2>Admin Panel</h2>
-<button class="action" onclick="connect()">Connect Wallet (Admin)</button>
-<input id="manuAddr" placeholder="Manufacturer Address">
-<button class="action" onclick="registerManufacturer()">Register Manufacturer</button>
-<input id="distAddr" placeholder="Distributor Address">
-<button class="action" onclick="registerDistributor()">Register Distributor</button>
-<input id="retAddr" placeholder="Retailer Address">
-<button class="action" onclick="registerRetailer()">Register Retailer</button>
-</div>
-</section>
+    <!-- RIGHT CONTENT -->
+    <div id="app">
 
-<!-- MANUFACTURER -->
-<section id="manufacturer">
-<div class="card">
-<h2>Manufacturer</h2>
-<button class="action" onclick="connect()">Connect Wallet</button>
-<input id="medCreate" placeholder="Medicine ID">
-<button class="action" onclick="createMedicine()">Create Medicine</button>
-<p id="qr"></p>
-</div>
-</section>
+      <header>
+        <!-- <h2>Dashboard</h2> -->
+        <img src="medchain_logo.png" alt="logo">
+        <p id="wallet">Wallet: Not Connected</p>
+        <div class="dropdown">
+          <button onclick="myFunction()" class="dropbtn">Select User</button>
+          <div id="myDropdown" class="dropdown-content">
+            <button onclick="showTab('manufacturer',this)" class="active">Manufacturer</button>
+            <button onclick="showTab('distributor',this)">Distributor</button>
+            <button onclick="showTab('retailer',this)">Retailer</button>
+            <button onclick="showTab('consumer',this)">Consumer</button>
+          </div>
+        </div>
+      </header>
 
-<!-- DISTRIBUTOR -->
-<section id="distributor">
-<div class="card">
-<h2>Distributor</h2>
-<button class="action" onclick="connect()">Connect Wallet</button>
-<input id="medDist" placeholder="Medicine ID">
-<button class="action" onclick="confirmDistributor()">Confirm Distribution</button>
-</div>
-</section>
+      <!-- <div class="tabs">
+        <button onclick="showTab('manufacturer',this)" class="active">Manufacturer</button>
+        <button onclick="showTab('distributor',this)">Distributor</button>
+        <button onclick="showTab('retailer',this)">Retailer</button>
+        <button onclick="showTab('consumer',this)">Consumer</button>
+      </div> -->
 
-<!-- RETAILER -->
-<section id="retailer">
-<div class="card">
-<h2>Retailer</h2>
-<button class="action" onclick="connect()">Connect Wallet</button>
-<input id="medRetail" placeholder="Medicine ID">
-<button class="action" onclick="confirmRetailer()">Confirm Retail</button>
-</div>
-</section>
+      <section id="manufacturer" class="tab-section">
+        <div class="card">
+          <h3>Manufacturer</h3>
+          <button class="action" onclick="connect()">Connect Wallet</button>
+          <input id="medCreate" placeholder="Medicine ID">
+          <button class="action" onclick="createMedicine()">Create Medicine</button>
+          <div id="qr"></div>
+        </div>
+      </section>
 
-<!-- CONSUMER -->
-<section id="consumer">
-<div class="card">
-<h2>Consumer Verification</h2>
-<input id="verifyId" placeholder="Medicine ID">
-<button class="action" onclick="verify()">Verify Medicine</button>
-<pre id="result"></pre>
-</div>
-</section>
+      <section id="distributor" class="tab-section">
+        <div class="card">
+          <h3>Distributor</h3>
+          <button class="action" onclick="connect()">Connect Wallet</button>
 
-<script>
-let web3, contract, account;
+          <!-- Trying to put some code -->
+          <input id="medDist" placeholder="Medicine ID">
 
-const contractAddress = "0xee97052bB73161Fe275abB4F29a0Ae13a7E5e7F8";
-const contractABI = [
-    {
-      "inputs": [],
-      "stateMutability": "nonpayable",
-      "type": "constructor"
-    },
-    {
-      "inputs": [],
-      "name": "admin",
-      "outputs": [
-        {
-          "internalType": "address",
-          "name": "",
-          "type": "address"
-        }
-      ],
-      "stateMutability": "view",
-      "type": "function",
-      "constant": true
-    },
-    {
-      "inputs": [
-        {
-          "internalType": "address",
-          "name": "",
-          "type": "address"
-        }
-      ],
-      "name": "isDistributor",
-      "outputs": [
-        {
-          "internalType": "bool",
-          "name": "",
-          "type": "bool"
-        }
-      ],
-      "stateMutability": "view",
-      "type": "function",
-      "constant": true
-    },
-    {
-      "inputs": [
-        {
-          "internalType": "address",
-          "name": "",
-          "type": "address"
-        }
-      ],
-      "name": "isManufacturer",
-      "outputs": [
-        {
-          "internalType": "bool",
-          "name": "",
-          "type": "bool"
-        }
-      ],
-      "stateMutability": "view",
-      "type": "function",
-      "constant": true
-    },
-    {
-      "inputs": [
-        {
-          "internalType": "address",
-          "name": "",
-          "type": "address"
-        }
-      ],
-      "name": "isRetailer",
-      "outputs": [
-        {
-          "internalType": "bool",
-          "name": "",
-          "type": "bool"
-        }
-      ],
-      "stateMutability": "view",
-      "type": "function",
-      "constant": true
-    },
-    {
-      "inputs": [
-        {
-          "internalType": "address",
-          "name": "_addr",
-          "type": "address"
-        }
-      ],
-      "name": "registerManufacturer",
-      "outputs": [],
-      "stateMutability": "nonpayable",
-      "type": "function"
-    },
-    {
-      "inputs": [
-        {
-          "internalType": "address",
-          "name": "_addr",
-          "type": "address"
-        }
-      ],
-      "name": "registerDistributor",
-      "outputs": [],
-      "stateMutability": "nonpayable",
-      "type": "function"
-    },
-    {
-      "inputs": [
-        {
-          "internalType": "address",
-          "name": "_addr",
-          "type": "address"
-        }
-      ],
-      "name": "registerRetailer",
-      "outputs": [],
-      "stateMutability": "nonpayable",
-      "type": "function"
-    },
-    {
-      "inputs": [
-        {
-          "internalType": "string",
-          "name": "_medicineId",
-          "type": "string"
-        }
-      ],
-      "name": "createMedicine",
-      "outputs": [],
-      "stateMutability": "nonpayable",
-      "type": "function"
-    },
-    {
-      "inputs": [
-        {
-          "internalType": "string",
-          "name": "_medicineId",
-          "type": "string"
-        }
-      ],
-      "name": "confirmDistributor",
-      "outputs": [],
-      "stateMutability": "nonpayable",
-      "type": "function"
-    },
-    {
-      "inputs": [
-        {
-          "internalType": "string",
-          "name": "_medicineId",
-          "type": "string"
-        }
-      ],
-      "name": "confirmRetailer",
-      "outputs": [],
-      "stateMutability": "nonpayable",
-      "type": "function"
-    },
-    {
-      "inputs": [
-        {
-          "internalType": "string",
-          "name": "_medicineId",
-          "type": "string"
-        }
-      ],
-      "name": "getMedicineHistory",
-      "outputs": [
-        {
-          "internalType": "bool",
-          "name": "exists",
-          "type": "bool"
-        },
-        {
-          "internalType": "enum MedicineAuthenticity.Status",
-          "name": "status",
-          "type": "uint8"
-        },
-        {
-          "components": [
-            {
-              "internalType": "address",
-              "name": "actor",
-              "type": "address"
-            },
-            {
-              "internalType": "string",
-              "name": "role",
-              "type": "string"
-            },
-            {
-              "internalType": "uint256",
-              "name": "timestamp",
-              "type": "uint256"
-            }
-          ],
-          "internalType": "struct MedicineAuthenticity.Step[]",
-          "name": "history",
-          "type": "tuple[]"
-        }
-      ],
-      "stateMutability": "view",
-      "type": "function",
-      "constant": true
-    }
-  ];
+          <button onclick="startScan('medDist', 'readerDist')" class="action">Scan QR</button>
+          <input type="file" accept="image/*" onchange="scanFromFile(event,'medDist', 'readerDist')" />
 
-function show(id){
-  document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
-}
+          <div class="qr-scan-box">
+            <div id="readerDist"></div>
+          </div>
 
-async function connect(){
-  web3 = new Web3(window.ethereum);
-  await window.ethereum.request({method:"eth_requestAccounts"});
-  account = (await web3.eth.getAccounts())[0];
-  document.getElementById("wallet").innerText = "Wallet: " + account;
-  contract = new web3.eth.Contract(contractABI, contractAddress);
-}
 
-/* ADMIN FUNCTIONS */
-async function registerManufacturer(){
-  await contract.methods.registerManufacturer(manuAddr.value).send({from:account});
-  alert("Manufacturer Registered");
-}
-async function registerDistributor(){
-  await contract.methods.registerDistributor(distAddr.value).send({from:account});
-  alert("Distributor Registered");
-}
-async function registerRetailer(){
-  await contract.methods.registerRetailer(retAddr.value).send({from:account});
-  alert("Retailer Registered");
-}
+          <button class="action" onclick="confirmDistributor()">Confirm Distribution</button>
+        </div>
+      </section>
 
-/* MANUFACTURER */
-async function createMedicine(){
-  await contract.methods.createMedicine(medCreate.value).send({from:account});
-  qr.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${medCreate.value}">`;
-}
+      <section id="retailer" class="tab-section">
+        <div class="card">
+          <h3>Retailer</h3>
+          <button class="action" onclick="connect()">Connect Wallet</button>
+          <input id="medRetail" placeholder="Medicine ID">
 
-/* DISTRIBUTOR */
-async function confirmDistributor(){
-  await contract.methods.confirmDistributor(medDist.value).send({from:account});
-  alert("Distributor Confirmed");
-}
+          <button onclick="startScan('medRetail', 'readerRetailer')" class="action">Scan QR</button>
+          <input type="file" accept="image/*" onchange="scanFromFile(event,'medRetail', 'readerRetailer')" />
+          <div class="qr-scan-box">
+            <div id="readerRetailer"></div>
+          </div>
 
-/* RETAILER */
-async function confirmRetailer(){
-  await contract.methods.confirmRetailer(medRetail.value).send({from:account});
-  alert("Retailer Confirmed");
-}
 
-/* CONSUMER */
-async function verify(){
-  const data = await contract.methods.getMedicineHistory(verifyId.value).call();
-  let out = "";
-  data.history.forEach(h=>{
-    out += `${h.role} → ${h.actor} @ ${new Date(h.timestamp*1000).toLocaleString()}\n`;
-  });
-  out += data.status == 2
-    ? "\n✔ GENUINE MEDICINE"
-    : "\n❌ SUSPICIOUS MEDICINE";
-  result.innerText = out;
-}
-</script>
+
+
+
+          <button class="action" onclick="confirmRetailer()">Confirm Retail</button>
+        </div>
+      </section>
+      <section id="consumer" class="tab-section">
+        <div class="card">
+          <h3>Verify Medicine</h3> <button class="action" onclick="connect()">Connect Wallet</button> <input
+            id="verifyId" placeholder="Medicine ID">
+
+
+          <!-- trying to put some code-->
+
+          <!-- <div style="margin-top:10px;"> -->
+            <button class="action" onclick="startScan('verifyId', 'readerVerify')">Scan QR</button>
+            <input class="input-qr" type="file" accept="image/*" onchange="scanFromFile(event,'verifyId', 'readerVerify')" />
+          <!-- </div> -->
+          <div class="qr-scan-box">
+            <div id="readerVerify"></div>
+          </div>
+          <!-- <div id="reader" style="width:300px;margin:auto;"></div> -->
+
+
+
+
+
+          <button class="action" onclick="verify()">Verify</button>
+          <!-- <pre id="result"></pre> -->
+        </div>
+        <div>
+          <div class="card" id="result-med">
+            <h3>Result</h3>
+            <pre id="result"></pre>
+            <h3 id="outcome"></h3>
+          </div>
+        </div>
+      </section>
+
+
+
+    </div>
+  </div>
+
+  <div id="loader">
+    <div class="spinner"></div>
+  </div>
+
+  <div id="popup">
+    <div id="popupBox">
+      <div id="popupIcon"></div>
+      <h3 id="popupMsg"></h3>
+    </div>
+  </div>
+  <footer class="footer">
+    <div class="footer-content">
+
+      <div class="footer-box brand">
+        <h2>MedChain</h2>
+        <p>Blockchain-based medicine authenticity system ensuring trust, transparency, and safety in healthcare.
+        </p>
+      </div>
+
+      <div class="footer-box">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="/Landing_page/index.html">Home</a></li>
+          <li><a href="/Landing_page/index2.html">About us</a></li>
+          <li><a href="index.html">Verify</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-box">
+        <h3>Contact</h3>
+        <p>Email: drdzcreations@gmail.com</p>
+        <p>Phone No: +91 9821782841</p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 MedChain | Powered by NextBlock</p>
+    </div>
+  </footer>
+
+
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <script src="script.js"></script>
 
 </body>
+
 </html>
-
-
-

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background-color: f1f5f9;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-self: space-between;
+            width: 100%;
+        }
+
+        header h2 {
+            flex: 0 0 auto;
+        }
+
+        header p {
+            flex: 1;
+            /* takes remaining space */
+            text-align: center;
+            margin: 5px 10px;
+            white-space: nowrap;
+            /* optional */
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        header button {
+            flex: 0 0 auto;
+        }
+
+        .login {
+            position: relative;
+            background-color: dodgerblue;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            color: #FFFFFF;
+            padding: 15px;
+            margin: 5px;
+            width: 100px;
+            text-align: center;
+            -webkit-transition-duration: 0.4s;
+            /* Safari */
+            transition-duration: 0.4s;
+            text-decoration: none;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 4px 2px 5px rgba(44, 129, 227, 0.334);
+        }
+
+        .login:after {
+            content: "";
+            background: #2fe3ff;
+            display: block;
+            position: absolute;
+            padding-top: 300%;
+            padding-left: 350%;
+            margin-left: -20px !important;
+            margin-top: -120%;
+            opacity: 0;
+            transition: all 0.8s
+        }
+
+        .login:active:after {
+            padding: 0;
+            margin: 0;
+            opacity: 1;
+            transition: 0s
+        }
+
+        .adminpanel {
+            width: 75%;
+            border-radius: 10px;
+            box-shadow: 4px 8px 7px 0 rgba(39, 119, 223, 0.553), 0 1px 3px 1px rgba(14, 162, 237, 0.247);
+
+        }
+
+        .outer-adminpanel {
+            display: flex;
+            justify-content: center;
+            margin-top: 100px;
+        }
+
+        .inner-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .inner-container input {
+            flex: 0 0 auto;
+        }
+
+        .inner-container button {
+            flex: 0 0 auto;
+        }
+
+        .tablink {
+            background-color: dodgerblue;
+            color: rgb(255, 255, 255);
+            float: left;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            padding: 14px 16px;
+            font-weight: bold;
+            font-size: 17px;
+            width: 33.33%;
+        }
+
+        .tablink:hover {
+            background-color: rgb(20, 100, 245);
+
+        }
+
+        .tabcontent {
+            color: white;
+            display: none;
+            padding: 50px;
+            text-align: center;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+
+        #manufacturer {
+            background-color: rgb(43, 56, 131);
+        }
+
+        #distributor {
+            background-color: rgb(10, 113, 198);
+        }
+
+        #retailer {
+            background-color: dodgerblue;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* .footer {
+            margin-top: auto;
+            background: #0f172a;
+            color: white;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .footer-content {
+            width: 80%;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            padding: 30px 20px;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-box {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-box h3 {
+            color: #38bdf8;
+        }
+
+        .footer-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-box ul li {
+            margin: 6px 0;
+        }
+
+        .footer-box a {
+            text-decoration: none;
+            color: #cbd5f5;
+        }
+
+        .footer-box a:hover {
+            color: #38bdf8;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            background: #020617;
+            padding: 10px;
+            font-size: 13px;
+        } */
+    </style>
+</head>
+
+<body>
+    <header>
+        <!-- <p id="wallet">Wallet: Not Connected</p> -->
+        <img src="medchain_logo.png" alt="logo">
+        <p id="wallet" style="color: dodgerblue; font-weight: bold;">Not Login</p>
+        <button class="login" onclick="connect()">Login</button>
+    </header>
+
+    <div class="outer-adminpanel">
+
+        <div class="adminpanel">
+            <!-- <div>
+            <input id="manuAddr" placeholder="Manufacturer Address">
+            <button class="action" onclick="registerManufacturer()">Register Manufacturer</button>
+        </div>
+        <div>
+            <input id="distAddr" placeholder="Distributor Address">
+            <button class="action" onclick="registerDistributor()">Register Distributor</button>
+        </div>
+        <div>
+            <input id="retAddr" placeholder="Retailer Address">
+            <button class="action" onclick="registerRetailer()">Register Retailer</button>
+        </div> -->
+            <div id="manufacturer" class="tabcontent">
+                <h1>Register Manufacturer</h1>
+                <div class="inner-container">
+                    <input id="manuAddr" placeholder="Manufacturer Address" style="width: 76%;">
+                    <button class="action" onclick="registerManufacturer()" style="width: 22%; color: white;">Register
+                        Manufacturer</button>
+                </div>
+            </div>
+
+            <div id="distributor" class="tabcontent">
+                <h1>Register Distributor</h1>
+                <div class="inner-container">
+                    <input id="distAddr" placeholder="Distributor Address" style="width: 76%;">
+                    <button class="action" onclick="registerDistributor()" style="width: 22%; color: white;">Register
+                        Distributor</button>
+                </div>
+            </div>
+
+            <div id="retailer" class="tabcontent">
+                <h1>Register Retailer</h1>
+                <div class="inner-container">
+                    <input id="retAddr" placeholder="Retailer Address" style="width: 76%;">
+                    <button class="action" onclick="registerRetailer()" style="width: 22%; color: white;">Register
+                        Retailer</button>
+                </div>
+            </div>
+
+
+
+            <button class="tablink" onclick="openCity('manufacturer', this, 'rgb(43, 56, 131)')"
+                id="defaultOpen">Manufacturer</button>
+            <button class="tablink" onclick="openCity('distributor', this, 'rgb(10, 113, 198)')">Distributor</button>
+            <button class="tablink" onclick="openCity('retailer', this, 'dodgerblue')">Retailer</button>
+        </div>
+    </div>
+    <!-- <footer class="footer">
+        <div class="footer-content">
+
+            <div class="footer-box">
+                <h3>MedChain</h3>
+                <p>Blockchain-based medicine authenticity system ensuring trust and transparency.</p>
+            </div>
+
+            <div class="footer-box">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">Admin</a></li>
+                    <li><a href="#">Manufacturer</a></li>
+                    <li><a href="#">Distributor</a></li>
+                    <li><a href="#">Retailer</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-box">
+                <h3>Contact</h3>
+                <p>Email: drdzcreations@gmail.com</p>
+                <p>Phone: +91 9821782841</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026. All Copyrights Reserved by NextBlock</p>
+        </div>
+    </footer> -->
+    <div id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <div id="popup">
+        <div id="popupBox">
+            <div id="popupIcon"></div>
+            <h3 id="popupMsg"></h3>
+        </div>
+    </div>
+    <footer class="footer">
+        <div class="footer-content">
+
+            <div class="footer-box brand">
+                <h2>MedChain</h2>
+                <p>Blockchain-based medicine authenticity system ensuring trust, transparency, and safety in healthcare.
+                </p>
+            </div>
+
+            <div class="footer-box">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="/Landing_page/index.html">Home</a></li>
+                    <li><a href="/Landing_page/index2.html">About us</a></li>
+                    <li><a href="index.html">Verify</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-box">
+                <h3>Contact</h3>
+                <p>Email: drdzcreations@gmail.com</p>
+                <p>Phone No: +91 9821782841</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 MedChain | Powered by NextBlock</p>
+        </div>
+    </footer>
+
+
+
+
+
+
+    <script src="script.js"></script>
+    <script>
+        function openCity(cityName, elmnt, color) {
+            // Hide all elements with class="tabcontent" by default */
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tabcontent");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+
+            // Remove the background color of all tablinks/buttons
+            tablinks = document.getElementsByClassName("tablink");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].style.backgroundColor = "";
+            }
+
+            // Show the specific tab content
+            document.getElementById(cityName).style.display = "block";
+
+            // Add the specific color to the button used to open the tab content
+            elmnt.style.backgroundColor = color;
+        }
+
+        // Get the element with id="defaultOpen" and click on it
+        document.getElementById("defaultOpen").click();
+    </script>
+</body>
+
+</html>

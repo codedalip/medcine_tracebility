@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <title>Hackathon</title>
+    
+  <link rel="stylesheet" href="style2.css">
+  
+</head>
+
+<body>
+
+
+  <header class="navbar">
+    <div class="nav-container">
+
+      <!-- Logo -->
+    <div class="logo">
+  <img src="logo.jpeg" alt="Company Logo" class="logo-img">
+</div>
+
+      <div class="nav-actions">
+        <button class="btn home-btn"><a href="index.html">
+          <i class="fa-solid fa-house" id="home"></i>Home</a>
+        </button>
+
+<button class="btn cta-btn">
+          <a href="../index.html" style="color: white;">Start Tracking</a><i class="fa-solid fa-arrow-right-long"></i>
+        </button>
+
+
+        <button class="btn about-btn">
+          <i class="fa-solid fa-circle-info" id="info"></i> About Us
+        </button>
+
+      </div>
+
+    </div>
+  </header>
+
+
+  <section class="hero">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content animate-up">
+      <h1>A Decentralized Framework for Pharmaceutical Provenance</h1>
+      <p>
+        From manufacturing to the final purchase, every step is securely recorded and verifiable.
+    </div>
+  </section>
+
+
+  <section class="steps-section animate-up">
+
+
+    <h2 class="steps-heading">How to get started</h2>
+
+    <div class="steps-container">
+      <div class="step">
+        <h3>Register the Drug Batch</h3>
+        <p>
+          Manufacturers add drug details to the blockchain and generate a unique QR code.
+        </p>
+      </div>
+
+      <div class="step">
+        <h3>Track the Supply Chain</h3>
+        <p>
+          Distributors and retailers scan the QR code to verify and record each transfer securely.
+        </p>
+      </div>
+
+      <div class="step">
+        <h3>Verify Authenticity</h3>
+        <p>
+          Consumers scan the QR code to instantly confirm the medicine's authenticity.
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="protip-section animate-up">
+
+
+    <h2 class="protip-heading">
+      Unique Selling Points (USP)
+    </h2>
+
+    <div class="protip-container">
+      <div class="protip-item">
+
+        <h3>End-to-End Tamper-Proof Traceability</h3>
+        <p>Immutable blockchain records track medicines securely from manufacturer to consumer.
+        </p>
+      </div>
+
+      <div class="protip-item">
+
+        <h3> Instant QR-Based Authenticity Verification</h3>
+        <p>Anyone can verify a drug’s legitimacy in seconds using a simple QR scan.
+        </p>
+      </div>
+
+      <div class="protip-item">
+
+        <h3>Automated, Low-Cost Smart Contract Security</h3>
+        <p>Smart contracts on Polygon ensure fast, trustless verification with minimal transaction costs.
+        </p>
+      </div>
+    </div>
+  </section>
+  <div style="display: flex; justify-content: center;"><img src="about_us2.png" alt="groupofpeople" style="height: 800px;"></div>
+  <footer class="footer">
+  <div class="footer-content">
+
+    <div class="footer-box brand">
+      <h2>MedChain</h2>
+      <p>Blockchain-based medicine authenticity system ensuring trust, transparency, and safety in healthcare.
+      </p>
+    </div>
+
+    <div class="footer-box">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index2.html">About us</a></li>
+        <li><a href="../index.html">Verify</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-box">
+      <h3>Contact</h3>
+      <p>Email: drdzcreations@gmail.com</p>
+      <p>Phone No: +91 9821782841</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 MedChain | Powered by NextBlock</p>
+  </div>
+</footer>
+
+
+
+<script>
+  const animatedSections = document.querySelectorAll('.animate-up');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.2
+  });
+
+  animatedSections.forEach(section => {
+    observer.observe(section);
+  });
+</script>
+
+</body>
+</html>
